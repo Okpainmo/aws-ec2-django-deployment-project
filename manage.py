@@ -16,9 +16,9 @@ def main():
     # Split set-up due to the project's decentralized configuration. For production deployment, environment selection must be
     # handled here(`manage.py`), inside `base -> settings -> wsgi.py` and inside `base -> settings -> asgi.py`. But
     # For development(when in a local environment), selection will work even when done in only this file(`manage.py`).
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'base.settings.development')
+    # os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'base.settings.development')
     # os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'base.settings.staging')
-    # os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'base.settings.production')
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'base.settings.production')
 
     # =================================================================================================================
     # selecting the preferred/current working environment.
@@ -26,6 +26,8 @@ def main():
 
     try:
         from django.core.management import execute_from_command_line
+import utils.transport
+import utils.session
     except ImportError as exc:
         raise ImportError(
             "Couldn't import Django. Are you sure it's installed and "
